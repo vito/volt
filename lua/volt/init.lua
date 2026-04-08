@@ -109,7 +109,9 @@ M.run = function(buf, opts)
     M.set_empty_lines(buf, opts.h, opts.w)
   end
 
-  require "volt.highlights"
+  local highlights = require "volt.highlights"
+  highlights.setup()
+  highlights.apply()
 
   M.redraw(buf, "all")
 
